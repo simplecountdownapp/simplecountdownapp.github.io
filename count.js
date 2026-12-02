@@ -1,12 +1,20 @@
 // Counts this visit: the page, where it came from and the country. No cookie, nothing stored on the device,
-// no ID. What is counted: https://simplecountdownapp.github.io/privacy/#website
+// no ID. What is counted: https://simplecountapp.com/privacy/#website
 // Source: simple-count/tools/site-visits (edit it there; store_link.py copies it into the site).
 (function () {
   var me = document.currentScript, page = me && me.getAttribute("data-page");
   if (!page || !navigator.sendBeacon || navigator.webdriver) return;
-  if (location.hostname !== "simplecountdownapp.github.io") return;
+  // github.io forwards its pages here (2 Dec 2026) and sets scForward: the visit is counted after the forward.
+  if (window.scForward) return;
+  if (location.hostname !== "simplecountapp.com" && location.hostname !== "simplecountdownapp.github.io") return;
   var utm = /[?&]utm_source=([A-Za-z0-9._-]{1,40})/.exec(location.search);
-  var from = /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer);
+  // A visit forwarded from github.io brings the referrer it had there as ?via=<host>; then it leaves the address.
+  var via = /[?&]via=([A-Za-z0-9.-]{1,60})/.exec(location.search);
+  var from = via || /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer);
+  if (via && history.replaceState) {
+    var rest = location.search.replace(/([?&])via=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    history.replaceState(history.state, "", location.pathname + rest + location.hash);
+  }
   function send(kind) {
     navigator.sendBeacon("https://visits.simplecountapp.com/v",
       JSON.stringify({ p: page, k: kind, r: from ? from[1] : "", u: utm ? utm[1] : "" }));

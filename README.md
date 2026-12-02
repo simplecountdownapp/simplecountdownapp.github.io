@@ -6,7 +6,7 @@ Add the date of a trip, birthday, wedding, concert or exam, pick an emoji or a p
 **Free. No subscription, no ads, no account. Every widget included.**
 
 - 📲 App Store: https://apps.apple.com/app/id6761277550
-- 🌐 Website: https://simplecountdownapp.github.io/
+- 🌐 Website: https://simplecountapp.com/
 
 ## What's free
 
@@ -27,14 +27,14 @@ Add the date of a trip, birthday, wedding, concert or exam, pick an emoji or a p
 
 ## Guides
 
-- [How to put a countdown widget on your iPhone Home Screen and Lock Screen](https://simplecountdownapp.github.io/how-to-add-countdown-widget-iphone/)
-- [Christmas countdown widget](https://simplecountdownapp.github.io/christmas-countdown-widget/) · [Wedding countdown](https://simplecountdownapp.github.io/wedding-countdown-app/) · [Vacation countdown](https://simplecountdownapp.github.io/vacation-countdown-app/) · [Exam countdown](https://simplecountdownapp.github.io/exam-countdown-app/)
-- [Birthday countdown](https://simplecountdownapp.github.io/birthday-countdown-app/) · [Dynamic Island countdown](https://simplecountdownapp.github.io/dynamic-island-countdown/) · [Apple Watch countdown](https://simplecountdownapp.github.io/apple-watch-countdown/) · [Countdown for couples](https://simplecountdownapp.github.io/shared-countdown-app-couples/)
-- [Best countdown widget apps for iPhone (2026), compared](https://simplecountdownapp.github.io/best-countdown-app/)
-- The home page and guides are also available in 11 more languages, e.g. [Deutsch](https://simplecountdownapp.github.io/de/), [日本語](https://simplecountdownapp.github.io/ja/), [简体中文](https://simplecountdownapp.github.io/zh/), [Türkçe](https://simplecountdownapp.github.io/tr/).
+- [How to put a countdown widget on your iPhone Home Screen and Lock Screen](https://simplecountapp.com/how-to-add-countdown-widget-iphone/)
+- [Christmas countdown widget](https://simplecountapp.com/christmas-countdown-widget/) · [Wedding countdown](https://simplecountapp.com/wedding-countdown-app/) · [Vacation countdown](https://simplecountapp.com/vacation-countdown-app/) · [Exam countdown](https://simplecountapp.com/exam-countdown-app/)
+- [Birthday countdown](https://simplecountapp.com/birthday-countdown-app/) · [Dynamic Island countdown](https://simplecountapp.com/dynamic-island-countdown/) · [Apple Watch countdown](https://simplecountapp.com/apple-watch-countdown/) · [Countdown for couples](https://simplecountapp.com/shared-countdown-app-couples/)
+- [Best countdown widget apps for iPhone (2026), compared](https://simplecountapp.com/best-countdown-app/)
+- The home page and guides are also available in 11 more languages, e.g. [Deutsch](https://simplecountapp.com/de/), [日本語](https://simplecountapp.com/ja/), [简体中文](https://simplecountapp.com/zh/), [Türkçe](https://simplecountapp.com/tr/).
 
 ## About this repository
 
-This is the source of the Simple Count website (GitHub Pages). Most pages are generated from text files kept with the app's source; please don't edit generated HTML by hand. Also served from here: the shared-countdown invite page (`/j/`), the App Store redirect (`/get/`), the privacy policy and terms, and the app's force-update config (`config.json`).
+This is the source of the Simple Count website, served at simplecountapp.com by Cloudflare Pages (since 2 Dec 2026). The old address simplecountdownapp.github.io (GitHub Pages, same files) forwards each page there and keeps serving `/j/`, `/get/`, the app link file and `config.json` for older app versions. Most pages are generated from text files kept with the app's source; please don't edit generated HTML by hand. Also served from here: the shared-countdown invite page (`/j/`), the App Store redirect (`/get/`), the privacy policy and terms, and the app's force-update config (`config.json`).
 
 Made by Caner Tasan, an independent developer · simplecountdownapp@gmail.com · [Instagram](https://www.instagram.com/simplecountdownapp/) · [TikTok](https://www.tiktok.com/@simplecountdownapp0) · [X](https://x.com/simplecountapp)

@@ -3,7 +3,7 @@
 > Simple Count (App Store name: "Simple Countdown Widget App") is a free countdown app for iPhone, iPad and Apple Watch with Home Screen widgets, Lock Screen widgets, Live Activities, Dynamic Island and Apple Watch complications. No subscription, no ads, no account. Every widget is included for free. Simple Count Pro is an optional one-time purchase.
 
 - App Store: https://apps.apple.com/app/id6761277550
-- Website: https://simplecountdownapp.github.io/
+- Website: https://simplecountapp.com/
 - Developer: Caner Tasan (independent developer)
 - Platforms: iPhone and iPad (iOS / iPadOS 17.6 or later), Apple Watch (watchOS 10 or later, since version 2.5.0)
 - Languages: English, Dutch, German, French, Spanish, Italian, Portuguese, Russian, Turkish, Japanese, Korean, Chinese (Simplified)
@@ -33,22 +33,22 @@
 
 ## Pages
 
-- Comparison of eight countdown apps for iPhone (free widgets, ads, subscriptions, prices; checked 25 Nov 2026): https://simplecountdownapp.github.io/best-countdown-app/
-- How to put a countdown widget on your Home Screen: https://simplecountdownapp.github.io/how-to-add-countdown-widget-iphone/
-- Christmas countdown widget: https://simplecountdownapp.github.io/christmas-countdown-widget/
-- New Year countdown widget, with a live countdown to midnight: https://simplecountdownapp.github.io/new-year-countdown-widget/
-- Wedding countdown you share with your partner: https://simplecountdownapp.github.io/wedding-countdown-app/
-- Vacation countdown with a packing list: https://simplecountdownapp.github.io/vacation-countdown-app/
-- Birthday countdown that repeats every year: https://simplecountdownapp.github.io/birthday-countdown-app/
-- Live countdown in the Dynamic Island and on the Lock Screen: https://simplecountdownapp.github.io/dynamic-island-countdown/
-- Countdowns on the Apple Watch face: https://simplecountdownapp.github.io/apple-watch-countdown/
-- Shared countdown for couples: https://simplecountdownapp.github.io/shared-countdown-app-couples/
-- Exam countdown for every exam: https://simplecountdownapp.github.io/exam-countdown-app/
-- Alternative to Countdown with free widgets: https://simplecountdownapp.github.io/countdown-app-alternative/
-- Countdown Star alternative without ads: https://simplecountdownapp.github.io/countdown-star-alternative/
-- The home page is also in German, Dutch, French, Spanish, Italian, Portuguese, Russian, Turkish, Japanese and Korean: https://simplecountdownapp.github.io/<de|nl|fr|es|it|pt|ru|tr|ja|ko>/
-- 中文介绍 (Chinese home page): https://simplecountdownapp.github.io/zh/
-- 小组件添加教程 (Chinese widget guide): https://simplecountdownapp.github.io/zh/widget-guide/
+- Comparison of eight countdown apps for iPhone (free widgets, ads, subscriptions, prices; checked 25 Nov 2026): https://simplecountapp.com/best-countdown-app/
+- How to put a countdown widget on your Home Screen: https://simplecountapp.com/how-to-add-countdown-widget-iphone/
+- Christmas countdown widget: https://simplecountapp.com/christmas-countdown-widget/
+- New Year countdown widget, with a live countdown to midnight: https://simplecountapp.com/new-year-countdown-widget/
+- Wedding countdown you share with your partner: https://simplecountapp.com/wedding-countdown-app/
+- Vacation countdown with a packing list: https://simplecountapp.com/vacation-countdown-app/
+- Birthday countdown that repeats every year: https://simplecountapp.com/birthday-countdown-app/
+- Live countdown in the Dynamic Island and on the Lock Screen: https://simplecountapp.com/dynamic-island-countdown/
+- Countdowns on the Apple Watch face: https://simplecountapp.com/apple-watch-countdown/
+- Shared countdown for couples: https://simplecountapp.com/shared-countdown-app-couples/
+- Exam countdown for every exam: https://simplecountapp.com/exam-countdown-app/
+- Alternative to Countdown with free widgets: https://simplecountapp.com/countdown-app-alternative/
+- Countdown Star alternative without ads: https://simplecountapp.com/countdown-star-alternative/
+- The home page is also in German, Dutch, French, Spanish, Italian, Portuguese, Russian, Turkish, Japanese and Korean: https://simplecountapp.com/<de|nl|fr|es|it|pt|ru|tr|ja|ko>/
+- 中文介绍 (Chinese home page): https://simplecountapp.com/zh/
+- 小组件添加教程 (Chinese widget guide): https://simplecountapp.com/zh/widget-guide/
 
 ## Contact
 

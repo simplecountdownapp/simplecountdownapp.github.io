@@ -1,0 +1,4 @@
+# Cloudflare Pages (simplecountapp.com) reads this file; GitHub Pages serves it as a plain file, harmless.
+# Apple wants the app link file (Universal Links: /j/ invites) as JSON.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
