@@ -8,13 +8,9 @@
   if (window.scForward) return;
   if (location.hostname !== "simplecountapp.com" && location.hostname !== "simplecountdownapp.github.io") return;
   var utm = /[?&]utm_source=([A-Za-z0-9._-]{1,40})/.exec(location.search);
-  // A visit forwarded from github.io brings the referrer it had there as ?via=<host>; then it leaves the address.
-  var via = /[?&]via=([A-Za-z0-9.-]{1,60})/.exec(location.search);
-  var from = via || /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer);
-  if (via && history.replaceState) {
-    var rest = location.search.replace(/([?&])via=[^&]*&?/, "$1").replace(/[?&]$/, "");
-    history.replaceState(history.state, "", location.pathname + rest + location.hash);
-  }
+  // A visit forwarded from github.io brings the referrer it had there as ?via=<host> ("-" = none); the page's first
+  // line (store_link.forward) takes it out of the address at once and leaves it in window.scVia.
+  var from = window.scVia ? [0, window.scVia] : /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer);
   function send(kind) {
     navigator.sendBeacon("https://visits.simplecountapp.com/v",
       JSON.stringify({ p: page, k: kind, r: from ? from[1] : "", u: utm ? utm[1] : "" }));
