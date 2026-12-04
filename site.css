@@ -196,6 +196,23 @@ footer .row { margin: 6px 0; }
 .prose strong { color: var(--ink); }
 .wrap main .section { padding: 30px 0; }
 .wrap main .section > h2 { margin-bottom: 16px; }
+/* Phones and small tablets: the comparison table becomes one card per app, every cell with its column name on the
+   left (best-countdown-app; the cells carry data-label). Was a sideways-swiping table (Caner, 4 Dec 2026). */
+@media (max-width: 820px) {
+  .compare .table-scroll { overflow: visible; }
+  .compare table, .compare tbody, .compare tr, .compare td { display: block; min-width: 0; }
+  .compare thead { display: none; }
+  .compare tr { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .compare tbody tr:last-child { border-bottom: none; }
+  .compare tr.us { background: var(--yellow-soft); }
+  .compare tr.us td, .compare td.app { background: transparent; }
+  .compare td { border: none; padding: 6px 0; font-size: 15px; display: grid; grid-template-columns: 8.5em 1fr;
+                gap: 12px; align-items: baseline; }
+  .compare td::before { content: attr(data-label); font-size: 12.5px; font-weight: 600; color: var(--muted);
+                        line-height: 1.35; }
+  .compare td.app { display: block; position: static; padding: 0 0 8px; font-size: 18px; white-space: normal; }
+  .compare td.app::before { content: none; }
+}
 .swipe-hint { display: none; font-size: 13px; color: var(--muted); margin: -6px 0 10px; }
 @media (max-width: 820px) { .swipe-hint { display: block; } }
 
