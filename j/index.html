@@ -6,9 +6,12 @@
   <!-- Count Down Together invite links: /j/#<iCloud share token>. iOS should
        open them in the app (/j/* in apple-app-site-association), but on the
        phone test (10 Oct 2026) it opened Safari instead, so this page hands
-       the invite to the app itself through simplecount://join?t=<token>, as
-       404.html does for /e/ links. The token is after "#", so it never
-       reaches the server. -->
+       the invite to the app through simplecount://join?t=<token>. Since 4 Dec
+       2026 only when the visitor taps Open: trying it on load showed every
+       friend WITHOUT the app "Safari cannot open the page because the address
+       is invalid" before anything else (seen on a simulator; 63 invite pages
+       opened, 35 App Store taps, 20 joins in the week to 3 Dec). The token is
+       after "#", so it never reaches the server. -->
   <meta name="apple-itunes-app" content="app-id=6761277550, affiliate-data=pt=128707341&amp;ct=web-invite&amp;mt=8">
   <title>Simple Count</title>
   <meta property="og:site_name" content="Simple Count">
@@ -23,63 +26,76 @@
   <style>
     body { font-family: -apple-system, sans-serif; display: flex; align-items: center;
            justify-content: center; min-height: 100vh; margin: 0; background: #f2f2f7; }
-    .card { text-align: center; padding: 40px 32px; background: white; margin: 16px;
+    .card { text-align: center; padding: 36px 28px; background: white; margin: 16px;
             border-radius: 20px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); max-width: 340px; }
-    img { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 20px; }
+    img { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 18px; }
     h1 { font-size: 22px; font-weight: 700; margin: 0 0 8px; color: #1c1c1e; }
-    p  { font-size: 15px; color: #6e6e73; margin: 0 0 24px; line-height: 1.5; }
+    p  { font-size: 15px; color: #6e6e73; margin: 0 0 20px; line-height: 1.5; }
+    .step { display: flex; align-items: center; gap: 10px; text-align: left; margin: 0 0 10px;
+            font-size: 15px; font-weight: 600; color: #1c1c1e; }
+    .num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e5e5ea; color: #1c1c1e;
+           display: grid; place-items: center; font-size: 14px; font-weight: 700; }
     a  { display: block; padding: 14px 28px; border-radius: 14px; text-decoration: none;
-         font-size: 16px; font-weight: 600; }
-    #get  { background: #007aff; color: white; margin-bottom: 12px; }
+         font-size: 16px; font-weight: 600; margin: 0 0 22px; }
+    #get  { background: #007aff; color: white; }
     #join { background: #e5e5ea; color: #007aff; }
+    /* back from the App Store: step 2 is the one to tap now */
+    .back #get { background: #e5e5ea; color: #007aff; }
+    .back #join { background: #007aff; color: white; }
+    .have { font-size: 13px; margin: 0; }
     @media (prefers-color-scheme: dark) {
       body { background: #000; } .card { background: #1c1c1e; box-shadow: none; }
-      h1 { color: #fff; } p { color: #98989d; } #join { background: #2c2c2e; color: #0a84ff; }
+      h1, .step { color: #fff; } p { color: #98989d; } .num { background: #2c2c2e; color: #fff; }
+      #join, .back #get { background: #2c2c2e; color: #0a84ff; } .back #join { background: #0a84ff; color: #fff; }
     }
   </style>
   <script src="/count.js?v=3" data-page="/j/"></script>
 </head>
 <body>
-  <div class="card">
+  <div class="card" id="card">
     <img src="/icon.png" alt="Simple Count">
     <h1 id="title">Count down together</h1>
-    <p id="pitch">You're invited to a shared countdown. Get Simple Count, then come back and tap Open in Simple Count.</p>
+    <p id="pitch">You're invited to a shared countdown. Two steps:</p>
+    <div class="step"><span class="num">1</span><span id="s1">Get the free app</span></div>
     <a id="get" href="https://apps.apple.com/app/id6761277550?pt=128707341&amp;ct=web-invite&amp;mt=8">Get Simple Count</a>
+    <div class="step" id="step2"><span class="num">2</span><span id="s2">Then come back here and open the invite</span></div>
     <a id="join" href="#">Open in Simple Count</a>
+    <p class="have" id="have">Already have Simple Count? Just tap Open in Simple Count.</p>
   </div>
   <script>
-    // Hand the invite to Simple Count right away: with the app installed,
-    // Safari asks "Open in Simple Count?" and the app joins. Without it,
-    // Safari says it can't open the address and this page stays, with Get
-    // Simple Count. The button retries after installing.
+    // The invite opens in the app only when Open is tapped (see the note at the top). Without a valid token
+    // there is nothing to open: only step 1 stays.
     var token = (window.location.hash || "").slice(1);
     var join = document.getElementById("join");
     if (/^[A-Za-z0-9_-]{1,64}$/.test(token)) {
       join.href = "simplecount://join?t=" + encodeURIComponent(token);
-      window.location = join.href;
     } else {
-      join.style.display = "none";
+      ["join", "step2", "have"].forEach(function (id) { document.getElementById(id).style.display = "none"; });
     }
+    // Back from the App Store (the page is seen again after Get was tapped): Open becomes the main button.
+    var left = false;
+    document.getElementById("get").addEventListener("click", function () { left = true; });
+    document.addEventListener("visibilitychange", function () {
+      if (left && document.visibilityState === "visible") document.getElementById("card").className = "card back";
+    });
     var T = {
-      de: { h: "Gemeinsam runterzählen", p: "Du bist zu einem gemeinsamen Countdown eingeladen. Lade Simple Count, komm zurück und tippe auf „In Simple Count öffnen“.", g: "Simple Count laden", j: "In Simple Count öffnen" },
-      nl: { h: "Samen aftellen", p: "Je bent uitgenodigd voor een gedeelde afteller. Download Simple Count, kom terug en tik op 'Openen in Simple Count'.", g: "Download Simple Count", j: "Openen in Simple Count" },
-      fr: { h: "Comptons les jours ensemble", p: "Vous êtes invité à un compte à rebours partagé. Téléchargez Simple Count, puis revenez et touchez « Ouvrir dans Simple Count ».", g: "Télécharger Simple Count", j: "Ouvrir dans Simple Count" },
-      es: { h: "Cuenten los días juntos", p: "Te invitaron a una cuenta regresiva compartida. Descarga Simple Count, vuelve y toca «Abrir en Simple Count».", g: "Descargar Simple Count", j: "Abrir en Simple Count" },
-      it: { h: "Contiamo i giorni insieme", p: "Sei invitato a un conto alla rovescia condiviso. Scarica Simple Count, poi torna qui e tocca «Apri in Simple Count».", g: "Scarica Simple Count", j: "Apri in Simple Count" },
-      pt: { h: "Contem os dias juntos", p: "Você foi convidado para uma contagem compartilhada. Baixe o Simple Count, volte e toque em “Abrir no Simple Count”.", g: "Baixar o Simple Count", j: "Abrir no Simple Count" },
-      ru: { h: "Считаем дни вместе", p: "Вас пригласили в общий отсчёт. Скачайте Simple Count, вернитесь и нажмите «Открыть в Simple Count».", g: "Скачать Simple Count", j: "Открыть в Simple Count" },
-      tr: { h: "Birlikte geri say", p: "Ortak bir geri sayıma davet edildin. Simple Count'u indir, sonra geri gelip “Simple Count'ta Aç”a dokun.", g: "Simple Count'u İndir", j: "Simple Count'ta Aç" },
-      ja: { h: "一緒にカウントダウン", p: "共有カウントダウンに招待されています。Simple Count を入手したら、ここに戻って「Simple Count で開く」をタップしてください。", g: "Simple Count を入手", j: "Simple Count で開く" },
-      ko: { h: "함께 카운트다운", p: "공유 카운트다운에 초대받았어요. Simple Count를 받은 뒤 돌아와서 ‘Simple Count에서 열기’를 탭하세요.", g: "Simple Count 받기", j: "Simple Count에서 열기" },
-      zh: { h: "一起倒计时", p: "你被邀请加入一个共享倒计时。获取 Simple Count 后，回到这里轻点“在 Simple Count 中打开”。", g: "获取 Simple Count", j: "在 Simple Count 中打开" }
+      de: { h: "Gemeinsam runterzählen", p: "Du bist zu einem gemeinsamen Countdown eingeladen. So geht's:", s1: "Lade die kostenlose App", s2: "Komm dann hierher zurück und öffne die Einladung", g: "Simple Count laden", j: "In Simple Count öffnen", a: "Du hast Simple Count schon? Tippe einfach auf „In Simple Count öffnen“." },
+      nl: { h: "Samen aftellen", p: "Je bent uitgenodigd voor een gedeelde afteller. Zo werkt het:", s1: "Download de gratis app", s2: "Kom daarna hier terug en open de uitnodiging", g: "Download Simple Count", j: "Openen in Simple Count", a: "Heb je Simple Count al? Tik gewoon op 'Openen in Simple Count'." },
+      fr: { h: "Comptons les jours ensemble", p: "Vous êtes invité à un compte à rebours partagé. En deux étapes :", s1: "Téléchargez l'app gratuite", s2: "Revenez ensuite ici et ouvrez l'invitation", g: "Télécharger Simple Count", j: "Ouvrir dans Simple Count", a: "Vous avez déjà Simple Count ? Touchez simplement « Ouvrir dans Simple Count »." },
+      es: { h: "Cuenten los días juntos", p: "Te invitaron a una cuenta regresiva compartida. En dos pasos:", s1: "Descarga la app gratis", s2: "Luego vuelve aquí y abre la invitación", g: "Descargar Simple Count", j: "Abrir en Simple Count", a: "¿Ya tienes Simple Count? Solo toca «Abrir en Simple Count»." },
+      it: { h: "Contiamo i giorni insieme", p: "Sei invitato a un conto alla rovescia condiviso. In due passi:", s1: "Scarica l'app gratuita", s2: "Poi torna qui e apri l'invito", g: "Scarica Simple Count", j: "Apri in Simple Count", a: "Hai già Simple Count? Tocca «Apri in Simple Count»." },
+      pt: { h: "Contem os dias juntos", p: "Você foi convidado para uma contagem compartilhada. Em dois passos:", s1: "Baixe o app grátis", s2: "Depois volte aqui e abra o convite", g: "Baixar o Simple Count", j: "Abrir no Simple Count", a: "Já tem o Simple Count? É só tocar em “Abrir no Simple Count”." },
+      ru: { h: "Считаем дни вместе", p: "Вас пригласили в общий отсчёт. Два шага:", s1: "Скачайте бесплатное приложение", s2: "Затем вернитесь сюда и откройте приглашение", g: "Скачать Simple Count", j: "Открыть в Simple Count", a: "Simple Count уже есть? Просто нажмите «Открыть в Simple Count»." },
+      tr: { h: "Birlikte geri say", p: "Ortak bir geri sayıma davet edildin. İki adım:", s1: "Ücretsiz uygulamayı indir", s2: "Sonra buraya dönüp daveti aç", g: "Simple Count'u İndir", j: "Simple Count'ta Aç", a: "Simple Count zaten var mı? “Simple Count'ta Aç”a dokunman yeterli." },
+      ja: { h: "一緒にカウントダウン", p: "共有カウントダウンに招待されています。2ステップで参加できます：", s1: "無料アプリを入手", s2: "このページに戻って招待を開く", g: "Simple Count を入手", j: "Simple Count で開く", a: "Simple Count をお持ちの方は「Simple Count で開く」をタップするだけです。" },
+      ko: { h: "함께 카운트다운", p: "공유 카운트다운에 초대받았어요. 두 단계면 돼요:", s1: "무료 앱 받기", s2: "이 페이지로 돌아와 초대 열기", g: "Simple Count 받기", j: "Simple Count에서 열기", a: "이미 Simple Count가 있다면 ‘Simple Count에서 열기’를 탭하세요." },
+      zh: { h: "一起倒计时", p: "你被邀请加入一个共享倒计时。只需两步：", s1: "获取免费 App", s2: "回到这里，打开邀请", g: "获取 Simple Count", j: "在 Simple Count 中打开", a: "已经有 Simple Count？直接轻点“在 Simple Count 中打开”。" }
     };
     var lang = (navigator.language || "en").toLowerCase().split("-")[0];
     if (T[lang]) {
       document.documentElement.lang = lang;
-      document.getElementById("title").textContent = T[lang].h;
-      document.getElementById("pitch").textContent = T[lang].p;
-      document.getElementById("get").textContent = T[lang].g;
-      join.textContent = T[lang].j;
+      var ids = { title: "h", pitch: "p", s1: "s1", s2: "s2", get: "g", join: "j", have: "a" };
+      for (var id in ids) document.getElementById(id).textContent = T[lang][ids[id]];
     }
   </script>
 </body>
