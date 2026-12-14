@@ -28,6 +28,7 @@
 
 - $4.99 in the US, €5.99 in the euro area, £4.99 in the UK (prices vary by country)
 - Photo backgrounds on countdown cards and widgets
+- Emoji patterns on cards, the countdown page and widgets: 21 ready-made (birthday, travel, Christmas, love…) or your own from up to four emoji; in the app they fall, rise or drift (since version 2.6.0, December 2026)
 - Photos and files in notes
 - Unlimited shared countdowns
 
