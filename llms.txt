@@ -13,7 +13,8 @@
 
 - Unlimited countdowns for trips, birthdays, weddings, concerts, holidays, exams and anything else
 - Home Screen widgets in every size (a full-page widget on iOS 27), Lock Screen widgets, Live Activities and Dynamic Island
-- A "Next Event" widget that always shows the closest countdown and moves on by itself
+- A "Next Countdown" widget that always shows the closest countdown and moves on by itself
+- A Countdown List widget: up to 3 countdowns together in medium, 7 in large; upcoming, in your own order, or the ones you choose (since version 2.7.0, December 2026)
 - Apple Watch: countdowns on any watch face (complications), in the Smart Stack and in a watch app, synced from the iPhone with no setup; a ready-made Simple Count watch face can be added with one tap from the iPhone app
 - Exact-time countdowns (days, hours, minutes, seconds) and days-since for past events
 - Repeating countdowns: daily, weekly, monthly, yearly, or patterns like the third Sunday of each month
