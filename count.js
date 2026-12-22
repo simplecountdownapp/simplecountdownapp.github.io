@@ -8,7 +8,7 @@
   if (window.scForward) return;
   if (location.hostname !== "simplecountapp.com" && location.hostname !== "simplecountdownapp.github.io") return;
   var utm = /[?&]utm_source=([A-Za-z0-9._-]{1,40})/.exec(location.search);
-  // A visit forwarded from github.io brings the referrer it had there as ?via=<host> ("-" = none); the page's first
+  // A visit forwarded from github.io brings the referrer it had there as #via=<host> ("-" = none; ?via= until 22 Dec 2026); the page's first
   // line (store_link.forward) takes it out of the address at once and leaves it in window.scVia.
   var from = window.scVia ? [0, window.scVia] : /^[a-z-]+:\/\/([^\/:?#]+)/i.exec(document.referrer);
   // Only the kind of device (4 Dec 2026). iPadOS Safari calls itself a Mac: a touch screen tells them apart.
