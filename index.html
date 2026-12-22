@@ -47,7 +47,7 @@
   <meta property="og:site_name" content="Simple Count">
   <meta property="og:title" content="Simple Count – Free Countdown Widgets for iPhone">
   <meta property="og:description" content="Count down to trips, birthdays, weddings and concerts with free Home Screen and Lock Screen widgets. No subscription, no ads, no account.">
-  <meta property="og:image" content="https://simplecountapp.com/img/og/en.jpg">
+  <meta property="og:image" content="https://simplecountapp.com/img/og/en.jpg?v=12a280d4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://simplecountapp.com/">
@@ -256,12 +256,12 @@
       <div class="meta rating">4.8 ★ · 85 App Store ratings</div>
       <div class="meta">iPhone, iPad &amp; Apple Watch · iOS 17.6 or later · 12 languages</div>
       <div class="shots">
-        <img src="/img/shot-01.jpg" width="200" height="435" alt="Simple Count&#x27;s grid of countdown cards: Beach Vacation in 23 days, Flight to Paris with a live timer, Concert, Mom&#x27;s Birthday, New Year&#x27;s Eve">
-        <img src="/img/shot-02.jpg" width="200" height="435" loading="lazy" alt="The Countdown List widget and two countdown widgets on an iPhone Home Screen, one with a photo, one with an emoji pattern">
-        <img src="/img/shot-03.jpg" width="200" height="435" loading="lazy" alt="A countdown Live Activity on the iPhone Lock Screen and in the Dynamic Island, with a reminder notification">
-        <img src="/img/shot-04.jpg" width="200" height="435" loading="lazy" alt="The same countdowns on an iPad and an iPhone, synced through iCloud">
-        <img src="/img/shot-05.jpg" width="200" height="435" loading="lazy" alt="A countdown&#x27;s notes with sections, a packing checklist, a photo and a booking PDF">
-        <img src="/img/shot-06.jpg" width="200" height="435" loading="lazy" alt="Simple Count on an Apple Watch face: Mom&#x27;s Birthday in 52 days in the middle, more countdowns around the clock">
+        <img src="/img/shot-01.jpg?v=290b8fad" width="200" height="435" alt="Simple Count&#x27;s grid of countdown cards: Beach Vacation in 23 days, Flight to Paris with a live timer, Concert, Mom&#x27;s Birthday, New Year&#x27;s Eve">
+        <img src="/img/shot-02.jpg?v=11d2c0cb" width="200" height="435" loading="lazy" alt="The Countdown List widget and two countdown widgets on an iPhone Home Screen, one with a photo, one with an emoji pattern">
+        <img src="/img/shot-03.jpg?v=ac6a02a6" width="200" height="435" loading="lazy" alt="A countdown Live Activity on the iPhone Lock Screen and in the Dynamic Island, with a reminder notification">
+        <img src="/img/shot-04.jpg?v=580e2614" width="200" height="435" loading="lazy" alt="The same countdowns on an iPad and an iPhone, synced through iCloud">
+        <img src="/img/shot-05.jpg?v=a3a1f824" width="200" height="435" loading="lazy" alt="A countdown&#x27;s notes with sections, a packing checklist, a photo and a booking PDF">
+        <img src="/img/shot-06.jpg?v=790e2258" width="200" height="435" loading="lazy" alt="Simple Count on an Apple Watch face: Mom&#x27;s Birthday in 52 days in the middle, more countdowns around the clock">
       </div>
     </div>
   </header>
@@ -269,16 +269,17 @@
   <main>
     <section class="section video-section" id="video">
       <div class="wrap">
-        <video class="demo" id="demo" muted loop playsinline controls preload="metadata" poster="/video/simple-count.jpg"
+        <video class="demo" id="demo" muted loop playsinline controls preload="metadata" poster="/video/simple-count.jpg?v=31e48c35"
                aria-label="Simple Count in 20 seconds: countdown widgets on the Home Screen, Lock Screen and Dynamic Island">
-          <source src="/video/simple-count-vertical.mp4" type="video/mp4" media="(max-width: 640px)">
-          <source src="/video/simple-count.mp4" type="video/mp4">
+          <source src="/video/simple-count-vertical.mp4?v=64e1f1ab" type="video/mp4" media="(max-width: 640px)">
+          <source src="/video/simple-count.mp4?v=37896c98" type="video/mp4">
         </video>
       </div>
     </section>
     <script>
       (function () {
         var v = document.getElementById("demo");
+        var VER = {"simple-count.jpg": "/video/simple-count.jpg?v=31e48c35", "simple-count.mp4": "/video/simple-count.mp4?v=37896c98", "simple-count-vertical.jpg": "/video/simple-count-vertical.jpg?v=406231c5", "simple-count-vertical.mp4": "/video/simple-count-vertical.mp4?v=64e1f1ab"};  // file -> link with ?v=, see ver()
         var phone = matchMedia("(max-width: 640px)");
         var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
         var inView = false, userPaused = false, ours = false;
@@ -294,8 +295,8 @@
         function pick() {
           var name = phone.matches ? "simple-count-vertical" : "simple-count";
           if (v.currentSrc && v.currentSrc.indexOf("/video/" + name + ".mp4") !== -1) return;
-          v.poster = "/video/" + name + ".jpg";
-          v.src = "/video/" + name + ".mp4";
+          v.poster = VER[name + ".jpg"];
+          v.src = VER[name + ".mp4"];
           v.load();
           play();
         }
