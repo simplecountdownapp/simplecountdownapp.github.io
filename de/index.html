@@ -184,6 +184,9 @@
       </div>
     </div>
     <div class="wrap">
+      <div class="event-banners">
+        <a class="event-banner" href="https://apps.apple.com/app/id6761277550?eventid=6837930244&amp;pt=128707341&amp;ct=web-home-de&amp;mt=8" data-from="2027-01-18" data-until="2027-02-15" hidden><span class="event-emoji" aria-hidden="true">💝</span><span class="event-text"><strong>Countdown bis Valentinstag</strong><span>Ein fertiger Valentinstag-Countdown, ein Tipp</span></span><span class="event-go" aria-hidden="true">›</span></a>
+      </div>
 
       <h1>Kostenlose Countdown-Widgets für iPhone und iPad</h1>
       <p class="pitch">Zähle die Tage bis zu den Momenten, auf die du dich freust – mit schönen Widgets für Home- und Sperrbildschirm.</p>
@@ -382,6 +385,18 @@
         window.scrollBy({ top: more.getBoundingClientRect().top - top, behavior: "instant" });
       });
     });
+  </script>
+  <script>
+    // Show the App Store event banner for today's local date (tools/site/events.py).
+    (function () {
+      var m = /[?&]event-date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      var today = m ? m[1] : d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      var all = document.querySelectorAll(".event-banner");
+      for (var i = 0; i < all.length; i++) {
+        if (today >= all[i].getAttribute("data-from") && today < all[i].getAttribute("data-until")) all[i].hidden = false;
+      }
+    })();
   </script>
   <script>
     // Suggest (never force) the visitor's own language if it has a page.

@@ -384,6 +384,18 @@
     });
   </script>
   <script>
+    // Show the App Store event banner for today's local date (tools/site/events.py).
+    (function () {
+      var m = /[?&]event-date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      var today = m ? m[1] : d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      var all = document.querySelectorAll(".event-banner");
+      for (var i = 0; i < all.length; i++) {
+        if (today >= all[i].getAttribute("data-from") && today < all[i].getAttribute("data-until")) all[i].hidden = false;
+      }
+    })();
+  </script>
+  <script>
     // Suggest (never force) the visitor's own language if it has a page.
     (function () {
       var PAGE = "pt";

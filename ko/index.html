@@ -184,6 +184,9 @@
       </div>
     </div>
     <div class="wrap">
+      <div class="event-banners">
+        <a class="event-banner" href="https://apps.apple.com/app/id6761277550?eventid=6837930244&amp;pt=128707341&amp;ct=web-home-ko&amp;mt=8" data-from="2027-01-18" data-until="2027-02-15" hidden><span class="event-emoji" aria-hidden="true">💝</span><span class="event-text"><strong>밸런타인데이 카운트다운</strong><span>탭 한 번으로 밸런타인데이 카운트다운 추가</span></span><span class="event-go" aria-hidden="true">›</span></a>
+      </div>
 
       <h1>iPhone과 iPad를 위한 무료 카운트다운 위젯</h1>
       <p class="pitch">기다려지는 순간까지 카운트다운하세요 — 홈 화면과 잠금 화면의 아름다운 위젯과 함께.</p>
@@ -382,6 +385,18 @@
         window.scrollBy({ top: more.getBoundingClientRect().top - top, behavior: "instant" });
       });
     });
+  </script>
+  <script>
+    // Show the App Store event banner for today's local date (tools/site/events.py).
+    (function () {
+      var m = /[?&]event-date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      var today = m ? m[1] : d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      var all = document.querySelectorAll(".event-banner");
+      for (var i = 0; i < all.length; i++) {
+        if (today >= all[i].getAttribute("data-from") && today < all[i].getAttribute("data-until")) all[i].hidden = false;
+      }
+    })();
   </script>
   <script>
     // Suggest (never force) the visitor's own language if it has a page.

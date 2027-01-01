@@ -113,6 +113,9 @@
   <div class="wrap">
     <main>
       <div class="article-head">
+        <div class="event-banners">
+          <a class="event-banner" href="https://apps.apple.com/app/id6761277550?eventid=6837930244&amp;pt=128707341&amp;ct=web-valentine-en&amp;mt=8" data-from="2027-01-18" data-until="2027-02-15" hidden><span class="event-emoji" aria-hidden="true">💝</span><span class="event-text"><strong>Countdown to Valentine&#x27;s Day</strong><span>Add a ready Valentine&#x27;s countdown in one tap</span></span><span class="event-go" aria-hidden="true">›</span></a>
+        </div>
         <span class="kicker">Valentine&#x27;s Day</span>
         <h1>A Valentine&#x27;s Day countdown on your iPhone</h1>
         <p class="lede">How many days until Valentine&#x27;s Day? Put the answer on your Home Screen, share it with the person it&#x27;s for, and get a nudge while there&#x27;s still time to book the table. The countdown starts again by itself for next year.</p>
@@ -213,6 +216,18 @@
       var days = Math.round((next - today) / 86400000);
       box.innerHTML = "<strong>" + days + (days === 1 ? " day" : " days") + "</strong> until Valentine's Day, " +
         next.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }) + ".";
+    })();
+  </script>
+  <script>
+    // Show the App Store event banner for today's local date (tools/site/events.py).
+    (function () {
+      var m = /[?&]event-date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+      var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+      var today = m ? m[1] : d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      var all = document.querySelectorAll(".event-banner");
+      for (var i = 0; i < all.length; i++) {
+        if (today >= all[i].getAttribute("data-from") && today < all[i].getAttribute("data-until")) all[i].hidden = false;
+      }
     })();
   </script>
 </body>
