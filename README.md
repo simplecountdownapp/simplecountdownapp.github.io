@@ -30,7 +30,7 @@ Add the date of a trip, birthday, wedding, concert or exam, pick an emoji or a p
 - [How to put a countdown widget on your iPhone Home Screen and Lock Screen](https://simplecountapp.com/how-to-add-countdown-widget-iphone/)
 - [Christmas countdown widget](https://simplecountapp.com/christmas-countdown-widget/) · [Wedding countdown](https://simplecountapp.com/wedding-countdown-app/) · [Vacation countdown](https://simplecountapp.com/vacation-countdown-app/) · [Exam countdown](https://simplecountapp.com/exam-countdown-app/)
 - [Birthday countdown](https://simplecountapp.com/birthday-countdown-app/) · [Dynamic Island countdown](https://simplecountapp.com/dynamic-island-countdown/) · [Apple Watch countdown](https://simplecountapp.com/apple-watch-countdown/) · [Countdown for couples](https://simplecountapp.com/shared-countdown-app-couples/)
-- [Best countdown widget apps for iPhone (2026), compared](https://simplecountapp.com/best-countdown-app/)
+- [Best countdown widget apps for iPhone (2027), compared](https://simplecountapp.com/best-countdown-app/)
 - The home page and guides are also available in 11 more languages, e.g. [Deutsch](https://simplecountapp.com/de/), [日本語](https://simplecountapp.com/ja/), [简体中文](https://simplecountapp.com/zh/), [Türkçe](https://simplecountapp.com/tr/).
 
 ## About this repository
